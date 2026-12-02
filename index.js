@@ -222,7 +222,6 @@ export default function prettyBytes(number, options) {
 	options = {
 		bits: false,
 		binary: false,
-		space: true,
 		nonBreakingSpace: false,
 		...options,
 	};
@@ -233,7 +232,8 @@ export default function prettyBytes(number, options) {
 	// Indexed by `bits` then `binary`, so the four combinations line up in one table.
 	const UNITS = UNIT_SETS[(options.bits ? 2 : 0) + (options.binary ? 1 : 0)];
 
-	const separator = options.space ? (options.nonBreakingSpace ? '\u00A0' : ' ') : '';
+	const {space = true} = options;
+	const separator = space ? (options.nonBreakingSpace ? '\u00A0' : ' ') : '';
 
 	// Normalize `-0` to `0` so it never formats as `-0`.
 	if (Object.is(number, -0)) {

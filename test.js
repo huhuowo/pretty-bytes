@@ -579,6 +579,8 @@ testWithLocaleOverride('fractional digits options do not localize without a loca
 });
 
 test('space option', t => {
+	t.is(prettyBytes(1337, {space: undefined}), '1.34 kB');
+	t.is(prettyBytes(1337, {space: undefined, nonBreakingSpace: true}), '1.34\u00A0kB');
 	t.is(prettyBytes(0), '0 B');
 	t.is(prettyBytes(0n), '0 B');
 	t.is(prettyBytes(0, {space: false}), '0B');
